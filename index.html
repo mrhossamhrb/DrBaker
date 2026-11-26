@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description"
-    content="The SourDough Factory - Fresh daily baked goods with natural ingredients. Delivery within the city.">
-  <title>The SourDough Factory - Fresh Baked Goods</title>
+    content="DrBaker - Fresh daily baked goods with natural ingredients. Delivery within the city.">
+  <title>DrBaker - Fresh Baked Goods</title>
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
@@ -89,8 +89,8 @@
     }
 
     .logo-img {
-      width: 150px;
-      height: 150px;
+      width: 70px;
+      height: 70px;
       object-fit: contain;
       border-radius: var(--radius-md);
       transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -144,7 +144,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
       align-items: center;
-      padding: 1rem 1.5rem;
+      padding: 3rem 1.5rem;
       max-width: 1400px;
       margin: 0 auto;
     }
@@ -657,9 +657,9 @@
 <body>
   <header>
     <div class="brand">
-      <img src="The SourDough Factory.png" alt="The SourDough Factory Logo" class="logo-img">
+      <img src="logo.png" alt="DrBaker Logo" class="logo-img">
       <div>
-        <div style="font-weight:700; font-size: 1.3rem;">The SourDough Factory</div>
+        <div style="font-weight:700; font-size: 1.3rem;">DrBaker</div>
         <div style="font-size:0.9rem;color:var(--muted)">
           Fresh daily. Delivery within the city
         </div>
@@ -676,7 +676,7 @@
   <main>
     <section class="hero fade-up" aria-labelledby="hero-heading">
       <div class="intro">
-        <h1 id="hero-heading">Where Baking Becomes Art</h1>
+        <h1 id="hero-heading">Made With ❤️ Love ❤️</h1>
         <p>We bake bread, pastries, and desserts daily with natural ingredients. Order now and enjoy fast delivery.</p>
         <a class="cta" href="#products">Browse Products</a>
         <div style="margin-top:1.5rem;color:var(--muted);font-size:0.9rem">
@@ -791,23 +791,52 @@
     </div>
   </footer>
 
-  <script>
+<script>
     // ================== 1) الإعدادات ==================
     // رقم الواتساب اللي هتوصله الطلبات (بالصيغة الدولية بدون + وبدون صفر البداية)
     // مثال: 01012345678  ⬅️  201012345678
-    const WHATSAPP_NUMBER = "201557758611";
+    const WHATSAPP_NUMBER = "201000000000";
 
     // ================== 2) المنتجات ==================
     // عدّل الأسعار والصور وزوّد منتجاتك هنا (السعر رقم فقط)
     const products = [
       { id: 1, name: "Sourdough Bread", image: "sourdoughBread.jpg", description: "Baked daily with natural ingredients", price: 0, category: "Country loaves" },
-      { id: 2, name: "Butter Pastry", image: "pastry.jpg", description: "Flaky and buttery", price: 0, category: "pastry" },
-      { id: 3, name: "Classic Blondie", image: "blondie.jpg", description: "Soft and chewy", price: 0, category: "Blondies" },
-      { id: 4, name: "Chocolate Cake", image: "cake.jpg", description: "Rich chocolate layers", price: 0, category: "cake" },
-      { id: 5, name: "Sourdough Bagel", image: "bagel.jpg", description: "Chewy sourdough bagel", price: 0, category: "Sourdough bagels & pretzels" },
-      { id: 6, name: "Butter Croissant", image: "croissant.jpg", description: "Golden and crispy", price: 0, category: "Croissants" },
-      { id: 7, name: "Chocolate Chip Cookie", image: "cookie.jpg", description: "Crunchy edges, soft center", price: 0, category: "Cookies" },
-      { id: 8, name: "Fruit Tart", image: "tart.jpg", description: "Fresh seasonal fruit", price: 0, category: "Tarts & Biscuits" }
+      { id: 2, name: "German Pretzel", image: "Germanpretzel.jpg", description: "Crispy on the outside and soft on the inside", price: 0, category: "Sourdough bagels & pretzels" },
+      { id: 3, name: "Croissant Pistachios", image: "CorissantPistachios.jpg", description: "A favorite choice for children", price: 0, category: "Croissants" },
+      { id: 4, name: "Pan Swiss", image: "PanSwiss.png", description: "Swiss-style bread with perfect crust", price: 0, category: "Croissants" },
+      { id: 5, name: "Magnum DBL Choco Chips", image: "MagnumDBLchocochips.jpg", description: "Ideal for events and gatherings", price: 0, category: "Cookies" },
+      { id: 6, name: "Brownies", image: "Brownies.jpg", description: "Rich chocolate brownies with walnuts", price: 0, category: "cake" },
+      { id: 7, name: "Carrot Cake", image: "CarrotCake.jpg", description: "Moist carrot cake with cream cheese frosting", price: 0, category: "cake" },
+      { id: 8, name: "Mini Carrot Cake", image: "MiniCarrotCake.jpg", description: "Perfect individual servings", price: 0, category: "cake" },
+      { id: 9, name: "Focaccia", image: "Focaccia.jpg", description: "Italian flatbread with herbs and olive oil", price: 0, category: "Country loaves" },
+      { id: 10, name: "English Cake", image: "English Cake.jpg", description: "its soft, moist texture and rich flavor from ingredients like butter, eggs, sugar, flour, and vanilla.", price: 0, category: "cake" },
+      { id: 11, name: "Apple Crumble Tart", image: "Apple_Crumble_Tart.jpg", description: "Apples stewed with cinnamon and raisins, layered over a crumbed biscuit base with custard, topped with a streusel crumble pastry and baked to perfection.", price: 0, category: "Tarts & Biscuits" },
+      { id: 12, name: "Nutella tart", image: "Nutella_tart.jpg", description: "a delicious sweet pie made with a shortcrust pastry base, filled with abundant Nutella chocolate cream.", price: 0, category: "Tarts & Biscuits" },
+      { id: 13, name: "Babka Nutella", image: "Babka Nutella.jpg", description: "a sweet and beautiful bread that is delicious as a dessert or perfect for breakfast as well.", price: 0, category: "Croissants" },
+      { id: 14, name: "Banana Bread", image: "Bannana Bread.jpg", description: "a type of sweet bread or cake made from mashed bananas.", price: 0, category: "cake" },
+      { id: 15, name: "Blondies Dark Chocolate", image: "Blondies_Dark_Chocolate.jpg", description: "Each blondie is super soft, decadent with dark chocolate, full of brown sugar, coconut, and buttery flavors.", price: 0, category: "cake" },
+      { id: 16, name: "Bombolone Nutella cream", image: "Bombolone Nutella cream.jpg", description: "Small, round doughnuts are typically deep-fried until golden and then filled with a luscious, creamy filling – in this case, rich Nutella.", price: 0, category: "Blondies" },
+      { id: 17, name: "Bombolone Pistachio cream", image: "Bombolone Pistachio cream.jpg", description: "A sweetened, smooth spread made by blending pistachios with sugar.", price: 0, category: "Blondies" },
+      { id: 18, name: "Cheese Cake", image: "Cheese_cake.jpg", description: "a rich dessert with a creamy cheese filling", price: 0, category: "cake" },
+      { id: 19, name: "Cheese cake blue berry", image: "Cheese cake blue berry.jpg", description: "creamy, tangy, sweet, and tart all at the same time", price: 0, category: "cake" },
+      { id: 20, name: "Croissant almonds", image: "Croissant almonds.jpg", description: "Ideal for breakfast, brunch, or a mid-afternoon snack le goûter Pairs wonderfully with coffee or tea", price: 0, category: "Croissants" },
+      { id: 21, name: "Croissant cheddar", image: "Croissant cheddar.jpg", description: "croissant dough and cheddar cheese Golden brown, often with visible melted cheese or a sprinkle of it on top.", price: 0, category: "Croissants" },
+      { id: 22, name: "Croissant Cheese & Zaatar", image: "Croissant Cheese & Zaatar.jpg", description: "As a hearty breakfast or brunch item. A flavorful snack any time of day.", price: 0, category: "Croissants" },
+      { id: 23, name: "Pistachio Croissant", image: "Pistachio Croissant.jpeg", description: "Close-up of a tempting pistachio croissant, generously topped with creamy pistachio filling and sprinkled with chopped pistachios", price: 0, category: "Croissants" },
+      { id: 24, name: "Plain Croissant", image: "Plain_Croissant.jpg", description: "It's a versatile treat enjoyed alone or with coffee, jam, or savory", price: 0, category: "Croissants" },
+      { id: 25, name: "Cup Croissant Blue Berry", image: "cup_croissant.jpg", description: "a pastry that combines the classic flaky, buttery texture of a traditional croissant with a sweet and tangy blueberry filling.", price: 0, category: "Croissants" },
+      { id: 26, name: "Lemon Drizzle Cake", image: "Lemon Drizzle Cake.jpg", description: "Battenberg cake and the Victoria sponge, lemon drizzle is one of the most iconic British cakes.", price: 0, category: "cake" },
+      { id: 27, name: "Toast", image: "Toast.jpg", description: "sliced bread specifically prepared for or conducive to toasting.", price: 0, category: "ToaSourdough bagels & pretzelsst" },
+      { id: 28, name: "Pappa Roti Coffee & Nutella", image: "Pappa Roti Coffee & Nutella.jpg", description: "The coffee cake boasts a unique texture: a crisp outer crust flavored with coffee and butter, a soft and buttery interior, and is served filled with a rich Nutella sauce, combining the rich flavor of coffee with the beloved sweetness of chocolate and hazelnuts.", price: 0, category: "cake" },
+      { id: 29, name: "Cube croissant", image: "Cube croissant.jpg", description: "An innovative type of pastry made from traditional croissant dough but baked in cube-shaped molds.", price: 0, category: "Croissants" },
+      { id: 30, name: "San Sebastian Cake", image: "San Sebastian Cake.jpg", description: "is a crustless Spanish cheesecake with a super creamy interior, and a caramelized, almost burnt top. This delicious baked cheesecake has a unique flavor and an incredibly smooth texture.", price: 0, category: "cake" },
+      { id: 31, name: "Ciabatta bread", image: "Ciabatta bread.jpg", description: "This bread is distinguished by its special homemade varieties and rich flavor, with a crispy outer crust protected by flour and an interior rich in very air bubbles.", price: 0, category: "Country loaves" },
+      { id: 32, name: "Burger Bun Brioche", image: "burgerbun_brioche.jpg", description: "This bread is distinguished by its special homemade varieties and rich flavor, with a crispy outer crust protected by flour and an interior rich in very air bubbles.", price: 0, category: "Country loaves" },
+      { id: 33, name: "Magnum DBL chocolate chip cookie kinder", image: "Magnum_DBL_chocolate_chip_cookie_kinder.jpg", description: "", price: 0, category: "Cookies" },
+      { id: 34, name: "Magnum DBL chocolate chip cookie Lotus", image: "Magnum DBL chocolate chip cookie Lotus.jpg", description: "", price: 0, category: "Cookies" },
+      { id: 35, name: "Magnum DBL chocolate chip cookie MnMs", image: "Magnum DBL chocolate chip cookie MnMs.jpg", description: "", price: 0, category: "Cookies" },
+      { id: 36, name: "Magnum DBL chocolate chip cookie Walnuts", image: "Magnum DBL chocolate chip cookie Walnuts.jpg", description: "", price: 0, category: "Cookies" },
+      { id: 37, name: "italian tiramisu min", image: "italian tiramisu min.jpg", description: "", price: 0, category: "pastry" }
     ];
 
     // ================== 3) السلة (محفوظة في المتصفح) ==================
@@ -816,7 +845,7 @@
 
     function loadCart() {
       try {
-        return JSON.parse(localStorage.getItem("sourdough_cart")) || {};
+        return JSON.parse(localStorage.getItem("drbaker_cart")) || {};
       } catch (e) {
         return {};
       }
@@ -824,7 +853,7 @@
 
     function saveCart() {
       try {
-        localStorage.setItem("sourdough_cart", JSON.stringify(cart));
+        localStorage.setItem("drbaker_cart", JSON.stringify(cart));
       } catch (e) { /* لو المتصفح مانع الحفظ نكمّل عادي */ }
     }
 
@@ -839,7 +868,7 @@
       const list = filter === "all" ? products : products.filter(p => p.category === filter);
       grid.innerHTML = list.map(p => `
         <div class="card">
-          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=250&fit=crop'">
           <h3>${p.name}</h3>
           <div class="card-description">${p.description}</div>
           <div class="card-footer">
@@ -984,7 +1013,7 @@
 
       // نبني نص الرسالة سطر سطر
       let lines = [];
-      lines.push("🛒 *New Order - The SourDough Factory*");
+      lines.push("🛒 *New Order - DrBaker*");
       lines.push("");
       ids.forEach((id, i) => {
         const p = findProduct(id);
