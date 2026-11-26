@@ -633,6 +633,24 @@
         transform: translateX(100%);
       }
     }
+
+    /* ===== Cart quantity controls (new) ===== */
+    .cart-item .item-info { display: flex; flex-direction: column; }
+    .cart-item .item-name { font-weight: 600; }
+    .cart-item .item-price { color: var(--muted); font-size: 0.85rem; }
+    .qty-controls { display: flex; align-items: center; gap: 0.4rem; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--accent); background: #fff; color: var(--accent);
+      font-weight: 700; cursor: pointer; font-size: 1rem; line-height: 1;
+    }
+    .qty-btn:hover { background: var(--accent); color: #fff; }
+    .qty-num { min-width: 22px; text-align: center; font-weight: 700; }
+    .remove-btn { background: none; border: none; color: #dc2626; cursor: pointer; font-size: 1.1rem; margin-left: 0.3rem; }
+    .add-to-cart.added { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .clear-cart { margin-top: 0.8rem; background: none; border: none; color: var(--muted); cursor: pointer; text-decoration: underline; font-family: 'Cairo', sans-serif; }
+    .whatsapp-btn { background: #25d366 !important; }
+    .whatsapp-btn:hover { background: #1da851 !important; }
   </style>
 </head>
 
@@ -774,721 +792,237 @@
   </footer>
 
   <script>
-    // البيانات الأساسية
+    // ================== 1) الإعدادات ==================
+    // رقم الواتساب اللي هتوصله الطلبات (بالصيغة الدولية بدون + وبدون صفر البداية)
+    // مثال: 01012345678  ⬅️  201012345678
+    const WHATSAPP_NUMBER = "201557758611";
+
+    // ================== 2) المنتجات ==================
+    // عدّل الأسعار والصور وزوّد منتجاتك هنا (السعر رقم فقط)
     const products = [
-      {
-        id: 1,
-        name: "Sourdough Bread",
-        image: "sourdoughBread.jpg",
-        description: "Baked daily with natural ingredients",
-        price: "0 L.E",
-        category: "Country loaves"
-      },
-      {
-        id: 2,
-        name: "German Pretzel",
-        image: "Germanpretzel.jpg",
-        description: "Crispy on the outside and soft on the inside",
-        price: " 0 L.E",
-        category: "Sourdough bagels & pretzels"
-      },
-      {
-        id: 3,
-        name: "Croissant Pistachios",
-        image: "CorissantPistachios.jpg",
-        description: "A favorite choice for children",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 4,
-        name: "Pan Swiss",
-        image: "PanSwiss.png",
-        description: "Swiss-style bread with perfect crust",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 5,
-        name: "Magnum DBL Choco Chips",
-        image: "MagnumDBLchocochips.jpg",
-        description: "Ideal for events and gatherings",
-        price: "0 L.E",
-        category: "Cookies"
-      },
-      {
-        id: 6,
-        name: "Brownies",
-        image: "Brownies.jpg",
-        description: "Rich chocolate brownies with walnuts",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 7,
-        name: "Carrot Cake",
-        image: "CarrotCake.jpg",
-        description: "Moist carrot cake with cream cheese frosting",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 8,
-        name: "Mini Carrot Cake",
-        image: "MiniCarrotCake.jpg",
-        description: "Perfect individual servings",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 9,
-        name: "Focaccia",
-        image: "Focaccia.jpg",
-        description: "Italian flatbread with herbs and olive oil",
-        price: "0 L.E",
-        category: "Country loaves"
-      }
-      ,
-      {
-        id: 10,
-        name: "English Cake",
-        image: "English Cake.jpg",
-        description: " its soft, moist texture and rich flavor from ingredients like butter, eggs, sugar, flour, and vanilla.",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 11,
-        name: "Apple Crumble Tart",
-        image: "Apple_Crumble_Tart.jpg",
-        description: "Apples stewed with cinnamon and raisins, layered over a crumbed biscuit base with custard, topped with a streusel crumble pastry and baked to perfection.",
-        price: "0 L.E",
-        category: "Tarts & Biscuits"
-      }
-      ,
-      {
-        id: 12,
-        name: "Nutella tart",
-        image: "Nutella_tart.jpg",
-        description: "a delicious sweet pie made with a shortcrust pastry base, filled with abundant Nutella chocolate cream.",
-        price: "0 L.E",
-        category: "Tarts & Biscuits"
-      }
-      ,
-      {
-        id: 13,
-        name: "Babka Nutella",
-        image: "Babka Nutella.jpg",
-        description: "a sweet and beautiful bread that is delicious as a dessert or perfect for breakfast as well.",
-        price: "0 L.E",
-        category: "Croissants"
-      }
-      ,
-      {
-        id: 14,
-        name: "Banana Bread",
-        image: "Bannana Bread.jpg",
-        description: "a type of sweet bread or cake made from mashed bananas.",
-        price: "0 L.E",
-        category: "cake"
-      }
-      ,
-      {
-        id: 15,
-        name: "Blondies Dark Chocolate",
-        image: "Blondies_Dark_Chocolate.jpg",
-        description: "Each blondie is super soft, decadent with dark chocolate, full of brown sugar, coconut, and buttery flavors.",
-        price: "0 L.E",
-        category: "cake"
-      }
-      ,
-      {
-        id: 16,
-        name: "Bombolone Nutella cream",
-        image: "Bombolone Nutella cream.jpg",
-        description: "Small, round doughnuts are typically deep-fried until golden and then filled with a luscious, creamy filling – in this case, rich Nutella.",
-        price: "0 L.E",
-        category: "Blondies"
-      }
-      ,
-      {
-        id: 17,
-        name: "Bombolone Pistachio cream",
-        image: "Bombolone Pistachio cream.jpg",
-        description: "A sweetened, smooth spread made by blending pistachios with sugar.",
-        price: "0 L.E",
-        category: "Blondies"
-      }
-      ,
-      {
-        id: 18,
-        name: "Cheese Cake",
-        image: "Cheese_cake.jpg",
-        description: "a rich dessert with a creamy cheese filling ",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 19,
-        name: "Cheese cake blue berry",
-        image: "Cheese cake blue berry.jpg",
-        description: "creamy, tangy, sweet, and tart all at the same time",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 20,
-        name: "Croissant almonds",
-        image: "Croissant almonds.jpg",
-        description: "Ideal for breakfast, brunch, or a mid-afternoon snack le goûter Pairs wonderfully with coffee or tea",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 21,
-        name: "Croissant cheddar",
-        image: "Croissant cheddar.jpg",
-        description: "croissant dough and cheddar cheese Golden brown, often with visible melted cheese or a sprinkle of it on top.",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 22,
-        name: "Croissant Cheese & Zaatar",
-        image: "Croissant Cheese & Zaatar.jpg",
-        description: "As a hearty breakfast or brunch item. A flavorful snack any time of day.",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 23,
-        name: "Pistachio Croissant",
-        image: "Pistachio Croissant.jpeg",
-        description: "Close-up of a tempting pistachio croissant, generously topped with creamy pistachio filling and sprinkled with chopped pistachios",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 24,
-        name: "Plain Croissant",
-        image: "Plain_Croissant.jpg",
-        description: "It's a versatile treat enjoyed alone or with coffee, jam, or savory",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 25,
-        name: "Cup Croissant Blue Berry",
-        image: "cup_croissant.jpg",
-        description: "a pastry that combines the classic flaky, buttery texture of a traditional croissant with a sweet and tangy blueberry filling.",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 26,
-        name: "Lemon Drizzle Cake",
-        image: "Lemon Drizzle Cake.jpg",
-        description: "Battenberg cake and the Victoria sponge, lemon drizzle is one of the most iconic British cakes.",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 27,
-        name: "Toast",
-        image: "Toast.jpg",
-        description: "sliced bread specifically prepared for or conducive to toasting.",
-        price: "0 L.E",
-        category: "ToaSourdough bagels & pretzelsst"
-      },
-      {
-        id: 28,
-        name: "Pappa Roti Coffee & Nutella",
-        image: "Pappa Roti Coffee & Nutella.jpg",
-        description: "The coffee cake boasts a unique texture: a crisp outer crust flavored with coffee and butter, a soft and buttery interior, and is served filled with a rich Nutella sauce, combining the rich flavor of coffee with the beloved sweetness of chocolate and hazelnuts.",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 29,
-        name: "Cube croissant",
-        image: "Cube croissant.jpg",
-        description: "An innovative type of pastry made from traditional croissant dough but baked in cube-shaped molds.",
-        price: "0 L.E",
-        category: "Croissants"
-      },
-      {
-        id: 30,
-        name: "San Sebastian Cake",
-        image: "San Sebastian Cake.jpg",
-        description: "is a crustless Spanish cheesecake with a super creamy interior, and a caramelized, almost burnt top. This delicious baked cheesecake has a unique flavor and an incredibly smooth texture.",
-        price: "0 L.E",
-        category: "cake"
-      },
-      {
-        id: 31,
-        name: "Ciabatta bread",
-        image: "Ciabatta bread.jpg",
-        description: "This bread is distinguished by its special homemade varieties and rich flavor, with a crispy outer crust protected by flour and an interior rich in very air bubbles.",
-        price: "0 L.E",
-        category: "Country loaves"
-      },
-      {
-        id: 32,
-        name: "Burger Bun Brioche",
-        image: "burgerbun_brioche.jpg",
-        description: "This bread is distinguished by its special homemade varieties and rich flavor, with a crispy outer crust protected by flour and an interior rich in very air bubbles.",
-        price: "0 L.E",
-        category: "Country loaves"
-      },
-      {
-        id: 33,
-        name: "Magnum DBL chocolate chip cookie kinder",
-        image: "Magnum_DBL_chocolate_chip_cookie_kinder.jpg",
-        description: "",
-        price: "0 L.E",
-        category: "Cookies"
-      },
-      {
-        id: 34,
-        name: "Magnum DBL chocolate chip cookie Lotus",
-        image: "Magnum DBL chocolate chip cookie Lotus.jpg",
-        description: "",
-        price: "0 L.E",
-        category: "Cookies"
-      },
-      {
-        id: 35,
-        name: "Magnum DBL chocolate chip cookie MnMs",
-        image: "Magnum DBL chocolate chip cookie MnMs.jpg",
-        description: "",
-        price: "0 L.E",
-        category: "Cookies"
-      },
-      {
-        id: 36,
-        name: "Magnum DBL chocolate chip cookie Walnuts",
-        image: "Magnum DBL chocolate chip cookie Walnuts.jpg",
-        description: "",
-        price: "0 L.E",
-        category: "Cookies"
-      },
-      {
-        id: 37,
-        name: "italian tiramisu min",
-        image: "italian tiramisu min.jpg",
-        description: "",
-        price: "0 L.E",
-        category: "pastry"
-      },
-      {
-        id: 38,
-        name: "Baguettes",
-        image: "baguettes.jpg",
-        description: "The ingredients in baguettes are pure simplicity",
-        price: "0 L.E",
-        category: "Country loaves"
-      },
-            {
-        id: 39,
-        name: "Gluten-free bread",
-        image: "Gluten-free bread.png",
-        description: "It is a safe alternative for patients with celiac disease and gluten sensitivity.",
-        price: "0 L.E",
-        category: "Country loaves"
-      },
+      { id: 1, name: "Sourdough Bread", image: "sourdoughBread.jpg", description: "Baked daily with natural ingredients", price: 0, category: "Country loaves" },
+      { id: 2, name: "Butter Pastry", image: "pastry.jpg", description: "Flaky and buttery", price: 0, category: "pastry" },
+      { id: 3, name: "Classic Blondie", image: "blondie.jpg", description: "Soft and chewy", price: 0, category: "Blondies" },
+      { id: 4, name: "Chocolate Cake", image: "cake.jpg", description: "Rich chocolate layers", price: 0, category: "cake" },
+      { id: 5, name: "Sourdough Bagel", image: "bagel.jpg", description: "Chewy sourdough bagel", price: 0, category: "Sourdough bagels & pretzels" },
+      { id: 6, name: "Butter Croissant", image: "croissant.jpg", description: "Golden and crispy", price: 0, category: "Croissants" },
+      { id: 7, name: "Chocolate Chip Cookie", image: "cookie.jpg", description: "Crunchy edges, soft center", price: 0, category: "Cookies" },
+      { id: 8, name: "Fruit Tart", image: "tart.jpg", description: "Fresh seasonal fruit", price: 0, category: "Tarts & Biscuits" }
     ];
 
-    // حالة التطبيق
-    const state = {
-      cart: [],
-      currentFilter: 'all'
-    };
+    // ================== 3) السلة (محفوظة في المتصفح) ==================
+    // السلة شكلها كده: { "1": 2, "6": 1 }  يعني منتج 1 عدد 2 ، منتج 6 عدد 1
+    let cart = loadCart();
 
-    // تهيئة التطبيق
-    document.addEventListener('DOMContentLoaded', function () {
-      // تعيين سنة التذييل
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // تحميل المنتجات في الشبكة
-      renderProducts();
-
-      // إعداد مراقبة العناصر للظهور التدريجي
-      initIntersectionObserver();
-
-      // إعداد أزرار التصفية
-      initFilterButtons();
-
-      // تحميل السلة من localStorage
-      loadCartFromLocalStorage();
-
-      // التحقق من صحة رقم الهاتف
-      document.getElementById('phone').addEventListener('input', function (e) {
-        const phone = e.target.value;
-        if (!/^01[0-9]{9}$/.test(phone) && phone.length >= 2) {
-          e.target.setCustomValidity("Please enter a valid Egyptian phone number (11 digits starting with 01)");
-        } else {
-          e.target.setCustomValidity("");
-        }
-      });
-    });
-
-    // عرض المنتجات في الشبكة
-    function renderProducts() {
-      const productsGrid = document.getElementById('productsGrid');
-      productsGrid.innerHTML = '';
-
-      // تصفية المنتجات بناءً على التصنيف المحدد
-      let filteredProducts = products;
-      if (state.currentFilter !== 'all') {
-        filteredProducts = products.filter(product => product.category === state.currentFilter);
+    function loadCart() {
+      try {
+        return JSON.parse(localStorage.getItem("sourdough_cart")) || {};
+      } catch (e) {
+        return {};
       }
+    }
 
-      // عرض المنتجات
-      filteredProducts.forEach(product => {
-        const productCard = document.createElement('article');
-        productCard.className = 'card fade-up';
-        productCard.setAttribute('aria-label', product.name);
-        productCard.innerHTML = `
-          <img src="${product.image}" alt="${product.name}" loading="lazy" 
-               onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=250&fit=crop'">
-          <h3>${product.name}</h3>
-          <div class="card-description">${product.description}</div>
+    function saveCart() {
+      try {
+        localStorage.setItem("sourdough_cart", JSON.stringify(cart));
+      } catch (e) { /* لو المتصفح مانع الحفظ نكمّل عادي */ }
+    }
+
+    function findProduct(id) {
+      return products.find(p => p.id === Number(id));
+    }
+
+    // ================== 4) عرض المنتجات ==================
+    const grid = document.getElementById("productsGrid");
+
+    function renderProducts(filter) {
+      const list = filter === "all" ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <h3>${p.name}</h3>
+          <div class="card-description">${p.description}</div>
           <div class="card-footer">
-            <div class="price">${product.price}</div>
-            <button class="add-to-cart" data-id="${product.id}">
-              Add to Cart
-            </button>
-          </div>
-        `;
-        productsGrid.appendChild(productCard);
-      });
-
-      // إضافة معالجات أحداث لأزرار "أضف إلى السلة"
-      document.querySelectorAll('.add-to-cart').forEach(button => {
-        button.addEventListener('click', function () {
-          const productId = parseInt(this.getAttribute('data-id'));
-          const product = products.find(p => p.id === productId);
-          if (product) {
-            addToCart(product);
-            showNotification(`${product.name} added to cart!`);
-          }
-        });
-      });
-
-      // مراقبة العناصر الجديدة للظهور التدريجي
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.card.fade-up').forEach(el => observer.observe(el));
-    }
-
-    // إعداد أزرار التصفية
-    function initFilterButtons() {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-
-      filterButtons.forEach(button => {
-        button.addEventListener('click', function () {
-          // إزالة النشط من جميع الأزرار
-          filterButtons.forEach(btn => btn.classList.remove('active'));
-
-          // إضافة النشط للزر المحدد
-          this.classList.add('active');
-
-          // تحديث التصفية
-          state.currentFilter = this.getAttribute('data-filter');
-
-          // إعادة عرض المنتجات
-          renderProducts();
-
-          // تمرير إلى قسم المنتجات
-          if (window.innerWidth < 768) {
-            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      });
-    }
-
-    // إضافة منتج إلى السلة
-    function addToCart(product) {
-      // التحقق مما إذا كان المنتج موجودًا بالفعل في السلة
-      const existingItemIndex = state.cart.findIndex(item => item.id === product.id);
-
-      if (existingItemIndex !== -1) {
-        // زيادة الكمية إذا كان المنتج موجودًا
-        state.cart[existingItemIndex].quantity += 1;
-      } else {
-        // إضافة منتج جديد
-        state.cart.push({
-          ...product,
-          quantity: 1
-        });
-      }
-
-      // تحديث عرض السلة
-      updateCartDisplay();
-
-      // حفظ السلة في localStorage
-      saveCartToLocalStorage();
-    }
-
-    // تحديث عرض السلة
-    function updateCartDisplay() {
-      const cart = document.getElementById('cart');
-      const cartItems = document.getElementById('cartItems');
-      const emptyCartMessage = document.getElementById('emptyCartMessage');
-      const cartTotal = document.getElementById('cartTotal');
-
-      if (state.cart.length === 0) {
-        cartItems.style.display = 'none';
-        cartTotal.style.display = 'none';
-        emptyCartMessage.style.display = 'block';
-        cart.classList.remove('filled');
-      } else {
-        emptyCartMessage.style.display = 'none';
-        cartItems.style.display = 'block';
-        cartTotal.style.display = 'block';
-        cart.classList.add('filled');
-
-        // عرض عناصر السلة
-        cartItems.innerHTML = '';
-        let total = 0;
-
-        state.cart.forEach((item, index) => {
-          const itemPrice = parseInt(item.price);
-          const itemTotal = itemPrice * item.quantity;
-          total += itemTotal;
-
-          const cartItem = document.createElement('div');
-          cartItem.className = 'cart-item';
-          cartItem.innerHTML = `
-            <div>
-              <div style="font-weight: 600;">${item.name}</div>
-              <div style="font-size: 0.8rem; color: var(--muted);">
-                ${item.price} × ${item.quantity}
-                <button class="quantity-btn" data-index="${index}" data-action="decrease" 
-                  style="background: none; border: none; color: var(--accent); cursor: pointer; margin: 0 5px;">
-                  -
-                </button>
-                <span>${item.quantity}</span>
-                <button class="quantity-btn" data-index="${index}" data-action="increase"
-                  style="background: none; border: none; color: var(--accent); cursor: pointer; margin: 0 5px;">
-                  +
-                </button>
-              </div>
+            <span class="price">${p.price} L.E</span>
+            <div class="qty-controls">
+              <button class="qty-btn" data-card-action="minus" data-id="${p.id}">−</button>
+              <span class="qty-num card-qty" data-id="${p.id}">${cart[p.id] || 0}</span>
+              <button class="qty-btn" data-card-action="plus" data-id="${p.id}">+</button>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <div style="font-weight: 700;">${itemTotal} L.E</div>
-              <button class="remove-item" data-index="${index}" 
-                style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.2rem;" 
-                aria-label="Remove ${item.name} from cart">
-                ×
-              </button>
-            </div>
-          `;
-          cartItems.appendChild(cartItem);
-        });
-
-        // إضافة معالجات أحداث لأزرار الكمية والإزالة
-        document.querySelectorAll('.quantity-btn').forEach(button => {
-          button.addEventListener('click', function () {
-            const index = parseInt(this.getAttribute('data-index'));
-            const action = this.getAttribute('data-action');
-            updateCartItemQuantity(index, action);
-          });
-        });
-
-        document.querySelectorAll('.remove-item').forEach(button => {
-          button.addEventListener('click', function () {
-            const index = parseInt(this.getAttribute('data-index'));
-            removeFromCart(index);
-          });
-        });
-
-        // عرض الإجمالي
-        cartTotal.innerHTML = `
-          <div class="cart-total">
-            <div>Total:</div>
-            <div>${total} L.E</div>
           </div>
-        `;
-      }
+        </div>
+      `).join("");
     }
 
-    // تحديث كمية منتج في السلة
-    function updateCartItemQuantity(index, action) {
-      if (action === 'increase') {
-        state.cart[index].quantity += 1;
-      } else if (action === 'decrease') {
-        if (state.cart[index].quantity > 1) {
-          state.cart[index].quantity -= 1;
-        } else {
-          // إذا كانت الكمية 1، إزالة المنتج
-          removeFromCart(index);
-          return;
-        }
-      }
-
-      updateCartDisplay();
-      saveCartToLocalStorage();
-      showNotification('Cart updated');
+    // يحدّث الرقم اللي جنب كل صنف عشان يطابق السلة
+    function updateCardCounts() {
+      document.querySelectorAll(".card-qty").forEach(el => {
+        el.textContent = cart[el.dataset.id] || 0;
+      });
     }
 
-    // إزالة منتج من السلة
-    function removeFromCart(index) {
-      const itemName = state.cart[index].name;
-      state.cart.splice(index, 1);
-      updateCartDisplay();
-      saveCartToLocalStorage();
-      showNotification(`${itemName} removed from cart`);
-    }
+    // ================== 5) عداد كل صنف (+ و −) ==================
+    grid.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-card-action]");
+      if (!btn) return;
 
-    // حفظ السلة في localStorage
-    function saveCartToLocalStorage() {
-      localStorage.setItem('drbaker-cart', JSON.stringify(state.cart));
-    }
-
-    // تحميل السلة من localStorage
-    function loadCartFromLocalStorage() {
-      const savedCart = localStorage.getItem('drbaker-cart');
-      if (savedCart) {
-        state.cart = JSON.parse(savedCart);
-        updateCartDisplay();
+      const id = btn.dataset.id;
+      if (btn.dataset.cardAction === "plus") {
+        cart[id] = (cart[id] || 0) + 1;          // زوّد 1
+      } else if (cart[id]) {
+        cart[id]--;                               // قلّل 1
+        if (cart[id] <= 0) delete cart[id];       // لو وصل صفر شيله من السلة
       }
-    }
-
-    // عرض إشعار
-    function showNotification(message) {
-      // إنشاء عنصر الإشعار
-      const notification = document.createElement('div');
-      notification.className = 'notification';
-      notification.textContent = message;
-      notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: var(--accent);
-        color: white;
-        padding: 1rem 1.5rem;
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-lg);
-        z-index: 1000;
-        animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.7s;
-        animation-fill-mode: forwards;
-      `;
-
-      document.body.appendChild(notification);
-
-      // إزالة الإشعار بعد 3 ثوان
-      setTimeout(() => {
-        if (notification.parentNode) {
-          notification.parentNode.removeChild(notification);
-        }
-      }, 3000);
-    }
-
-    // معالجة تقديم الطلب
-    document.getElementById('orderForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      // التحقق من صحة النموذج
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const address = document.getElementById('address').value.trim();
-      const messageDiv = document.getElementById('message');
-
-      // التحقق من أن السلة ليست فارغة
-      if (state.cart.length === 0) {
-        messageDiv.textContent = 'Please add at least one product to your cart before ordering.';
-        messageDiv.className = 'message error';
-        return;
-      }
-
-      // التحقق من الحقول المطلوبة
-      if (!name || !phone || !address) {
-        messageDiv.textContent = 'Please fill in all required fields.';
-        messageDiv.className = 'message error';
-        return;
-      }
-
-      // التحقق من صحة رقم الهاتف
-      if (!/^01[0-9]{9}$/.test(phone)) {
-        messageDiv.textContent = 'Please enter a valid Egyptian phone number (11 digits starting with 01).';
-        messageDiv.className = 'message error';
-        return;
-      }
-
-      // محاكاة إرسال الطلب
-      messageDiv.textContent = 'Processing your order...';
-      messageDiv.className = 'message';
-
-      // محاكاة تأخير الشبكة
-      setTimeout(() => {
-        // إنشاء ملخص الطلب
-        const orderSummary = {
-          customer: { name, phone, address },
-          items: state.cart,
-          total: state.cart.reduce((sum, item) => sum + (parseInt(item.price) * item.quantity), 0),
-          payment: document.getElementById('payment').value,
-          notes: document.getElementById('notes').value,
-          orderId: 'DRB' + Date.now().toString().slice(-6)
-        };
-
-        // في التطبيق الحقيقي، هنا نرسل البيانات إلى الخادم
-        console.log('Order Submitted:', orderSummary);
-
-        // عرض رسالة النجاح
-        messageDiv.textContent = `Order #${orderSummary.orderId} received! We will contact you shortly to confirm delivery.`;
-        messageDiv.className = 'message success';
-
-        // تفريغ السلة
-        state.cart = [];
-        updateCartDisplay();
-        localStorage.removeItem('drbaker-cart');
-
-        // إعادة تعيين النموذج
-        this.reset();
-      }, 1500);
+      saveCart();     // احفظ
+      renderCart();   // حدّث السلة والعدادات
     });
 
-    // مراقبة العناصر للظهور التدريجي
-    function initIntersectionObserver() {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-          }
-        });
-      }, { threshold: 0.1 });
+    // ================== 6) الفلاتر ==================
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.filter);
+      });
+    });
 
-      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    // ================== 7) عرض السلة ==================
+    const cartBox = document.getElementById("cart");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const emptyMsg = document.getElementById("emptyCartMessage");
+
+    function getTotal() {
+      let total = 0;
+      for (const id in cart) {
+        const p = findProduct(id);
+        if (p) total += p.price * cart[id];
+      }
+      return total;
     }
 
-    // إضافة أنماط CSS للرسوم المتحركة
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideInRight {
-        from {
-          transform: translateX(100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateX(0);
-          opacity: 1;
-        }
+    function renderCart() {
+      updateCardCounts();
+      const ids = Object.keys(cart).filter(id => findProduct(id));
+
+      if (ids.length === 0) {
+        emptyMsg.style.display = "block";
+        cartItemsEl.style.display = "none";
+        cartTotalEl.style.display = "none";
+        cartBox.classList.remove("filled");
+        return;
       }
-      @keyframes fadeOut {
-        to {
-          opacity: 0;
-          transform: translateX(100%);
-        }
+
+      emptyMsg.style.display = "none";
+      cartItemsEl.style.display = "block";
+      cartTotalEl.style.display = "block";
+      cartBox.classList.add("filled");
+
+      cartItemsEl.innerHTML = ids.map(id => {
+        const p = findProduct(id);
+        return `
+          <div class="cart-item">
+            <div class="item-info">
+              <span class="item-name">${p.name}</span>
+              <span class="item-price">${p.price} L.E × ${cart[id]} = ${p.price * cart[id]} L.E</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" data-action="minus" data-id="${id}">−</button>
+              <span class="qty-num">${cart[id]}</span>
+              <button class="qty-btn" data-action="plus" data-id="${id}">+</button>
+              <button class="remove-btn" data-action="remove" data-id="${id}" title="Remove">✕</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      cartTotalEl.innerHTML = `
+        <div class="cart-total"><span>Total</span><span>${getTotal()} L.E</span></div>
+        <button class="clear-cart" data-action="clear">Clear cart</button>`;
+    }
+
+    // أزرار + و − و ✕ ومسح السلة
+    cartBox.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+
+      if (action === "plus") cart[id]++;
+      if (action === "minus") { cart[id]--; if (cart[id] <= 0) delete cart[id]; }
+      if (action === "remove") delete cart[id];
+      if (action === "clear") cart = {};
+
+      saveCart();
+      renderCart();
+    });
+
+    // ================== 8) إرسال الطلب على الواتساب ==================
+    const form = document.getElementById("orderForm");
+    const messageEl = document.getElementById("message");
+    document.getElementById("submitOrder").classList.add("whatsapp-btn");
+    document.getElementById("submitOrder").textContent = "Send order on WhatsApp";
+
+    function showMessage(text, type) {
+      messageEl.textContent = text;
+      messageEl.className = "message " + type;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();   // امنع الصفحة إنها تعمل reload
+
+      const ids = Object.keys(cart).filter(id => findProduct(id));
+      if (ids.length === 0) {
+        showMessage("Your cart is empty — add products first", "error");
+        return;
       }
-    `;
-    document.head.appendChild(style);
+
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const address = form.address.value.trim();
+      const payment = form.payment.options[form.payment.selectedIndex].text;
+      const notes = form.notes.value.trim();
+
+      // نبني نص الرسالة سطر سطر
+      let lines = [];
+      lines.push("🛒 *New Order - The SourDough Factory*");
+      lines.push("");
+      ids.forEach((id, i) => {
+        const p = findProduct(id);
+        lines.push(`${i + 1}. ${p.name} × ${cart[id]} = ${p.price * cart[id]} L.E`);
+      });
+      lines.push("");
+      lines.push(`*Total: ${getTotal()} L.E*`);
+      lines.push("");
+      lines.push(`👤 Name: ${name}`);
+      lines.push(`📞 Phone: ${phone}`);
+      lines.push(`📍 Address: ${address}`);
+      lines.push(`💳 Payment: ${payment}`);
+      if (notes) lines.push(`📝 Notes: ${notes}`);
+
+      const text = encodeURIComponent(lines.join("\n"));
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+
+      window.open(url, "_blank");   // يفتح الواتساب والرسالة جاهزة
+
+      showMessage("WhatsApp opened — just press Send ✅", "success");
+      cart = {};          // نفضي السلة بعد الإرسال
+      saveCart();
+      renderCart();
+      form.reset();
+    });
+
+    // ================== 9) حاجات عامة ==================
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // أنيميشن ظهور الأقسام
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("show"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+
+    // تشغيل أول مرة
+    renderProducts("all");
+    renderCart();
   </script>
 </body>
 
